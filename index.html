@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>The Wedding of Jon &amp; Mega | Undangan Pernikahan</title>
+  
+  <!-- Meta SEO & Social Sharing -->
+  <meta name="description" content="Undangan Pernikahan Jonathan Pratama & Mega Aurelia. Sabtu, 12 Desember 2026. Merupakan suatu kehormatan atas kehadiran dan doa restu Anda.">
+  <meta property="og:title" content="The Wedding of Jon &amp; Mega">
+  <meta property="og:description" content="Kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri pernikahan kami.">
+  <meta property="og:image" content="assets/images/couple.jpg">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Three.js CDN for 3D Graphics -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+  <!-- 3D Global Canvas for Floating Rose & Gold Petals -->
+  <div id="three-canvas-container"></div>
+
+  <!-- Background Music Element -->
+  <!-- Romantic Wedding Piano (with Web Audio Synth Fallback) -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="https://cdn.pixabay.com/download/audio/2022/05/16/audio_db6591201e.mp3?filename=romantic-wedding-piano-112191.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- Floating Music Play/Pause Button -->
+  <button id="music-toggle-btn" class="floating-music-btn" title="Musik Latar">
+    🎵
+  </button>
+
+  <!-- ==========================================================================
+       COVER / ENVELOPE MODAL (Buka Undangan)
+       ========================================================================== -->
+  <div id="cover-overlay">
+    <div class="cover-bg-glow"></div>
+    <div class="cover-card">
+      <p class="cover-tagline">The Wedding Celebration</p>
+      <h1 class="cover-couple-name">Jon &amp; Mega</h1>
+
+      <div class="cover-avatar-ring">
+        <img src="assets/images/couple.jpg" alt="Jon &amp; Mega" onerror="this.src='assets/images/groom.jpg'">
+      </div>
+
+      <p style="font-size: 0.85rem; color: var(--text-accent); letter-spacing: 2px;">
+        SABTU, 12 DESEMBER 2026
+      </p>
+
+      <div class="cover-guest-box">
+        <div class="cover-guest-title">Kepada Yth. Bapak/Ibu/Saudara/i:</div>
+        <div id="guest-name-display" class="cover-guest-name">Tamu Undangan</div>
+        <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">
+          *Mohon maaf bila ada kesalahan penulisan nama/gelar
+        </div>
+      </div>
+
+      <button id="btn-open-invitation" class="btn-open-invitation">
+        <span>✉️</span> Buka Undangan
+      </button>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MAIN INVITATION CONTENT
+       ========================================================================== -->
+  <main class="main-wrapper">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" data-aos="fade-up">
+      <svg class="hero-ornament-top" viewBox="0 0 200 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 20C40 20 50 5 100 5C150 5 160 20 190 20" stroke="url(#goldGrad)" stroke-width="2"/>
+        <circle cx="100" cy="5" r="4" fill="#D4AF37"/>
+        <circle cx="80" cy="9" r="2.5" fill="#D4AF37"/>
+        <circle cx="120" cy="9" r="2.5" fill="#D4AF37"/>
+        <defs>
+          <linearGradient id="goldGrad" x1="10" y1="20" x2="190" y2="20" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#ECC880" stop-opacity="0.2"/>
+            <stop offset="0.5" stop-color="#D4AF37"/>
+            <stop offset="1" stop-color="#A67C1E" stop-opacity="0.2"/>
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <span class="hero-subhead">Walimatul 'Ursy</span>
+      <h1 class="hero-title">Jon &amp; Mega</h1>
+      
+      <!-- Interactive 3D Golden Wedding Rings with Diamond -->
+      <div class="rings-3d-wrapper">
+        <canvas id="hero-rings-canvas"></canvas>
+        <div class="ring-hint">✨ Cincin 3D Interaktif (Geser / Sentuh)</div>
+      </div>
+
+      <p style="font-size: 0.95rem; color: var(--text-muted); max-width: 380px;">
+        Dengan penuh rasa syukur, kami mengundang Anda untuk merayakan ikatan suci pernikahan kami.
+      </p>
+
+      <div class="hero-date-badge">
+        <span>📅</span> 12 . 12 . 2026
+      </div>
+    </section>
+
+    <!-- COUNTDOWN TIMER SECTION -->
+    <section class="countdown-section" data-aos="fade-up">
+      <div class="section-badge">Menuju Hari Bahagia</div>
+      <div class="countdown-box">
+        <div class="countdown-item">
+          <div id="cd-days" class="countdown-number">00</div>
+          <div class="countdown-label">Hari</div>
+        </div>
+        <div class="countdown-item">
+          <div id="cd-hours" class="countdown-number">00</div>
+          <div class="countdown-label">Jam</div>
+        </div>
+        <div class="countdown-item">
+          <div id="cd-minutes" class="countdown-number">00</div>
+          <div class="countdown-label">Menit</div>
+        </div>
+        <div class="countdown-item">
+          <div id="cd-seconds" class="countdown-number">00</div>
+          <div class="countdown-label">Detik</div>
+        </div>
+      </div>
+
+      <button id="btn-add-calendar" class="btn-calendar">
+        <span>🗓️</span> Simpan ke Google Calendar
+      </button>
+    </section>
+
+    <!-- AYAT / QUOTE SECTION -->
+    <section class="quote-section" data-aos="fade-up">
+      <div class="quote-card">
+        <p class="quote-text">
+          "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."
+        </p>
+        <span class="quote-source">— QS. Ar-Rum: 21 —</span>
+      </div>
+    </section>
+
+    <!-- MEMPELAI / THE COUPLE SECTION -->
+    <section class="couple-section">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-badge">Pasangan Pengantin</span>
+        <h2 class="section-title">Mempelai</h2>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px;">
+          Maha Suci Allah yang telah mempertemukan kami dalam satu ikatan cinta.
+        </p>
+      </div>
+
+      <div class="couple-grid">
+        <!-- THE GROOM (Jon) -->
+        <div class="profile-card" data-aos="fade-up">
+          <div class="profile-img-wrap">
+            <img src="assets/images/groom.jpg" alt="Jonathan Pratama, S.T. (Jon)">
+          </div>
+          <h3 class="profile-name">Jonathan Pratama, S.T.</h3>
+          <div class="profile-title">Mempelai Pria (Jon)</div>
+          <p class="profile-parents">
+            Putra pertama dari pasangan<br>
+            <strong>Bpk. Hendra Pratama</strong> &amp; <strong>Ibu Ratna Dewi</strong>
+          </p>
+          <a href="https://instagram.com" target="_blank" rel="noopener" class="profile-ig">
+            <span>📷</span> @jonathan.pratama
+          </a>
+        </div>
+
+        <div class="couple-ampersand" data-aos="fade-up">&amp;</div>
+
+        <!-- THE BRIDE (Mega) -->
+        <div class="profile-card" data-aos="fade-up">
+          <div class="profile-img-wrap">
+            <img src="assets/images/bride.jpg" alt="Mega Aurelia, S.E. (Mega)">
+          </div>
+          <h3 class="profile-name">Mega Aurelia, S.E.</h3>
+          <div class="profile-title">Mempelai Wanita (Mega)</div>
+          <p class="profile-parents">
+            Putri kedua dari pasangan<br>
+            <strong>Bpk. Irwan Wijaya</strong> &amp; <strong>Ibu Siti Aminah</strong>
+          </p>
+          <a href="https://instagram.com" target="_blank" rel="noopener" class="profile-ig">
+            <span>📷</span> @mega.aurelia
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOVE STORY TIMELINE -->
+    <section class="story-section" data-aos="fade-up">
+      <div class="section-header">
+        <span class="section-badge">Perjalanan Cinta</span>
+        <h2 class="section-title">Kisah Cinta Kami</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item" data-aos="fade-up">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2021</div>
+          <h4 class="timeline-title">Pertemuan Pertama</h4>
+          <p class="timeline-desc">
+            Takdir mempertemukan kami dalam sebuah proyek di universitas. Sebuah obrolan sederhana yang menjadi awal dari cerita indah kami.
+          </p>
+        </div>
+
+        <div class="timeline-item" data-aos="fade-up">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2023</div>
+          <h4 class="timeline-title">Menjalin Kasih</h4>
+          <p class="timeline-desc">
+            Saling menguatkan mimpi dan komitmen untuk melangkah bersama melewati suka dan duka kehidupan.
+          </p>
+        </div>
+
+        <div class="timeline-item" data-aos="fade-up">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2025</div>
+          <h4 class="timeline-title">Momen Lamaran</h4>
+          <p class="timeline-desc">
+            Di hadapan kedua keluarga besar, Jon menyampaikan niat tulus untuk meminang Mega sebagai pendamping hidup selamanya.
+          </p>
+        </div>
+
+        <div class="timeline-item" data-aos="fade-up">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2026</div>
+          <h4 class="timeline-title">Menuju Pelaminan</h4>
+          <p class="timeline-desc">
+            Kini dengan restu orang tua dan doa Anda semua, kami bersiap mengikat janji suci di hadapan Sang Pencipta.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENT SCHEDULE (Waktu & Acara) -->
+    <section class="event-section">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-badge">Waktu &amp; Tempat</span>
+        <h2 class="section-title">Rangkaian Acara</h2>
+      </div>
+
+      <!-- AKAD NIKAH -->
+      <div class="event-card" data-aos="fade-up">
+        <div class="event-icon-wrap">💍</div>
+        <h3 class="event-title">Akad Nikah</h3>
+        <div class="event-date">Sabtu, 12 Desember 2026</div>
+        <div class="event-time">⏰ Pukul 08.00 - 10.00 WIB</div>
+        <div class="event-venue-name">Grand Ballroom The Ritz-Carlton</div>
+        <p class="event-address">
+          Mega Kuningan Kav. E.1.1 No. 1, Jakarta Selatan
+        </p>
+      </div>
+
+      <!-- RESEPSI PERNIKAHAN -->
+      <div class="event-card" data-aos="fade-up">
+        <div class="event-icon-wrap">🥂</div>
+        <h3 class="event-title">Resepsi Pernikahan</h3>
+        <div class="event-date">Sabtu, 12 Desember 2026</div>
+        <div class="event-time">⏰ Sesi 1: 11.00 - 14.00 WIB</div>
+        <div class="event-time" style="margin-top: 4px;">⏰ Sesi 2: 18.30 - 21.30 WIB</div>
+        <div class="event-venue-name">Grand Ballroom The Ritz-Carlton</div>
+        <p class="event-address">
+          Mega Kuningan Kav. E.1.1 No. 1, Jakarta Selatan
+        </p>
+      </div>
+    </section>
+
+    <!-- LOCATION & MAPS SECTION -->
+    <section class="maps-section" data-aos="fade-up">
+      <div class="section-header">
+        <span class="section-badge">Lokasi Acara</span>
+        <h2 class="section-title">Peta Lokasi</h2>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px;">
+          The Ritz-Carlton Hotel Jakarta, Mega Kuningan
+        </p>
+      </div>
+
+      <!-- Interactive Google Maps Iframe -->
+      <div class="map-container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.273641777248!2d106.82522787499039!3d-6.227541693760634!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3efba3bfae9%3A0x6b4ef8fa9d375d04!2sThe%20Ritz-Carlton%20Jakarta%2C%20Mega%20Kuningan!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Peta Lokasi Pernikahan Jon &amp; Mega">
+        </iframe>
+      </div>
+
+      <div class="map-actions">
+        <a href="https://maps.google.com/?q=The+Ritz-Carlton+Jakarta+Mega+Kuningan" target="_blank" rel="noopener" class="btn-map btn-map-primary">
+          <span>📍</span> Buka di Google Maps
+        </a>
+        <a href="https://waze.com/ul?q=The+Ritz-Carlton+Jakarta+Mega+Kuningan" target="_blank" rel="noopener" class="btn-map btn-map-secondary">
+          <span>🚗</span> Petunjuk Arah Waze
+        </a>
+      </div>
+    </section>
+
+    <!-- PHOTO GALLERY -->
+    <section class="gallery-section">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-badge">Momen Bahagia</span>
+        <h2 class="section-title">Galeri Foto</h2>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px;">
+          Sentuh foto untuk memperbesar
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item span-2" data-aos="fade-up">
+          <img src="assets/images/couple.jpg" alt="Jon &amp; Mega Bersama">
+          <div class="gallery-overlay-badge">Jon &amp; Mega</div>
+        </div>
+
+        <div class="gallery-item" data-aos="fade-up">
+          <img src="assets/images/groom.jpg" alt="Mempelai Pria Jon">
+          <div class="gallery-overlay-badge">The Groom</div>
+        </div>
+
+        <div class="gallery-item" data-aos="fade-up">
+          <div class="gallery-overlay-badge">The Bride</div>
+          <img src="assets/images/bride.jpg" alt="Mempelai Wanita Mega">
+        </div>
+
+        <div class="gallery-item span-2" data-aos="fade-up">
+          <img src="assets/images/gallery_rings.jpg" alt="Wedding Rings &amp; Roses" onerror="this.src='assets/images/couple.jpg'">
+          <div class="gallery-overlay-badge">The Golden Rings</div>
+        </div>
+
+        <div class="gallery-item" data-aos="fade-up">
+          <img src="assets/images/gallery_cake.jpg" alt="Wedding Celebration Cake" onerror="this.src='assets/images/groom.jpg'">
+          <div class="gallery-overlay-badge">Celebration</div>
+        </div>
+
+        <div class="gallery-item" data-aos="fade-up">
+          <img src="assets/images/gallery_ballroom.jpg" alt="Luxury Ballroom Venue" onerror="this.src='assets/images/bride.jpg'">
+          <div class="gallery-overlay-badge">The Grand Ballroom</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEDDING GIFT / DIGITAL ENVELOPE (Amplop Digital) -->
+    <section class="gift-section" data-aos="fade-up">
+      <div class="section-header">
+        <span class="section-badge">Tanda Kasih</span>
+        <h2 class="section-title">Amplop Digital</h2>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px;">
+          Doa restu Anda merupakan karunia terindah bagi kami. Namun jika Anda ingin memberi tanda kasih, kami menyediakan amplop digital di bawah ini:
+        </p>
+      </div>
+
+      <div class="gift-card">
+        <!-- BCA Account -->
+        <div class="bank-card">
+          <div class="bank-logo">BCA</div>
+          <div class="bank-number">8831 2345 6789</div>
+          <div class="bank-holder">a.n. Jonathan Pratama</div>
+          <button class="btn-copy" data-copy="883123456789">
+            <span>📋</span> Salin No. Rekening
+          </button>
+        </div>
+
+        <!-- Mandiri Account -->
+        <div class="bank-card">
+          <div class="bank-logo">MANDIRI</div>
+          <div class="bank-number">1370 0192 8374 5</div>
+          <div class="bank-holder">a.n. Mega Aurelia</div>
+          <button class="btn-copy" data-copy="1370019283745">
+            <span>📋</span> Salin No. Rekening
+          </button>
+        </div>
+
+        <!-- Physical Gift Address -->
+        <div style="background: rgba(0,0,0,0.3); border: 1px dashed var(--border-gold); border-radius: var(--radius-md); padding: 18px; margin-top: 15px; text-align: left;">
+          <div style="font-weight: 700; color: var(--text-accent); font-size: 0.9rem; margin-bottom: 4px;">
+            📦 Kirim Kado Fisik
+          </div>
+          <div style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+            Kediaman Mempelai: Apartemen Kuningan City Tower Denver Lt. 18 No. 05, Jl. Prof. DR. Satrio Kav. 18, Jakarta Selatan 12940 (Penerima: Jonathan / Mega - 0812-3456-7890)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP & GUESTBOOK (Buku Tamu & Ucapan Doa) -->
+    <section class="rsvp-section" data-aos="fade-up">
+      <div class="section-header">
+        <span class="section-badge">Buku Tamu &amp; Kehadiran</span>
+        <h2 class="section-title">RSVP &amp; Ucapan Doa</h2>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px;">
+          Konfirmasi kehadiran dan kirimkan doa tulus Anda untuk kami berdua.
+        </p>
+      </div>
+
+      <div class="rsvp-box">
+        <form id="rsvp-form">
+          <div class="form-group">
+            <label class="form-label" for="rsvp-name">Nama Lengkap</label>
+            <input type="text" id="rsvp-name" class="form-control" placeholder="Contoh: Budi Santoso &amp; Partner" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rsvp-attendance">Konfirmasi Kehadiran</label>
+            <select id="rsvp-attendance" class="form-control">
+              <option value="Hadir">✓ Ya, Saya Akan Hadir</option>
+              <option value="Ragu-ragu">❓ Masih Ragu-ragu</option>
+              <option value="Tidak Hadir">✕ Maaf, Belum Bisa Hadir</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rsvp-guests">Jumlah Tamu</label>
+            <select id="rsvp-guests" class="form-control">
+              <option value="1">1 Orang</option>
+              <option value="2">2 Orang</option>
+              <option value="3">3 Orang</option>
+              <option value="4+">4+ Orang (Keluarga)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rsvp-message">Doa &amp; Ucapan Selamat</label>
+            <textarea id="rsvp-message" class="form-control" placeholder="Tuliskan ucapan dan doa restu Anda..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit-rsvp">
+            <span>💌</span> Kirim Ucapan &amp; Konfirmasi
+          </button>
+        </form>
+
+        <!-- Dynamic Wishes List -->
+        <div id="wishes-container" class="wishes-list">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- PROTOCOL & DRESSCODE NOTICE -->
+    <section style="padding: 20px 24px; text-align: center;" data-aos="fade-up">
+      <div style="background: rgba(212, 175, 55, 0.08); border: 1px solid var(--border-gold); border-radius: var(--radius-md); padding: 20px;">
+        <div style="font-size: 1.3rem; margin-bottom: 6px;">👔 👗</div>
+        <div style="font-family: var(--font-serif); font-size: 1.1rem; color: #FFF; margin-bottom: 4px;">Dress Code: Formal Elegant</div>
+        <div style="font-size: 0.85rem; color: var(--text-muted);">
+          Batik Formal / Jas / Gaun Malam / Kebaya.<br>
+          Warna yang disarankan: <em>Earth Tone, Gold, Emerald, Champagne &amp; Pastel</em>.
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-section" data-aos="fade-up">
+      <p style="font-size: 0.85rem; color: var(--text-accent); letter-spacing: 2px;">
+        TERIMA KASIH
+      </p>
+      <h2 class="footer-couple">Jon &amp; Mega</h2>
+      <p class="footer-thanks">
+        Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu bagi lembaran baru kehidupan kami.
+      </p>
+      <p class="footer-copy">
+        &copy; 2026 Jon &amp; Mega Wedding Celebration. All Rights Reserved.
+      </p>
+    </footer>
+
+  </main>
+
+  <!-- Photo Gallery Lightbox Modal -->
+  <div id="gallery-modal">
+    <span id="gallery-modal-close" class="gallery-close">&times;</span>
+    <img id="gallery-modal-img" src="" alt="Perbesar Foto">
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast">Notifikasi</div>
+
+  <!-- Application Logic & Three.js 3D Scene -->
+  <script src="assets/js/three-scene.js"></script>
+  <script src="assets/js/app.js"></script>
+
+</body>
+</html>

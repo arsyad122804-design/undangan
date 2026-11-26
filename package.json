@@ -1,0 +1,10 @@
+{
+  "name": "undangan-pernikahan-jon-mega",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Undangan Pernikahan Digital 3D Jon & Mega",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  }
+}
