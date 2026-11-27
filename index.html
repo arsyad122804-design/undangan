@@ -18,7 +18,1257 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+/* ==========================================================================
+   WEDDING INVITATION: JON & MEGA (ROYAL LUXURY & 3D AESTHETIC)
+   ========================================================================== */
+
+:root {
+  --primary-gold: #D4AF37;
+  --gold-light: #F7E7CE;
+  --gold-dark: #996515;
+  --gold-gradient: linear-gradient(135deg, #ECC880 0%, #D4AF37 50%, #A67C1E 100%);
+  --gold-glow: rgba(212, 175, 55, 0.35);
+  
+  --bg-deep: #0D1312;
+  --bg-card: rgba(23, 33, 31, 0.75);
+  --bg-card-hover: rgba(30, 44, 41, 0.85);
+  --bg-glass: rgba(255, 255, 255, 0.04);
+  
+  --text-main: #FBF8F2;
+  --text-muted: #B8C0BC;
+  --text-accent: #E5C378;
+  
+  --rose-blush: #D88B8B;
+  --rose-glow: rgba(216, 139, 139, 0.25);
+  
+  --border-gold: rgba(212, 175, 55, 0.3);
+  --border-light: rgba(255, 255, 255, 0.1);
+  
+  --font-serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Great Vibes', cursive;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  
+  --shadow-lux: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 20px var(--gold-glow);
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 8px;
+}
+
+/* Base & Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(216, 139, 139, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(13, 19, 18, 0.95) 0%, #080C0B 100%);
+  background-attachment: fixed;
+}
+
+/* 3D WebGL Canvas Layer (Three.js) */
+#three-canvas-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Main Container Wrapper */
+.main-wrapper {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  box-shadow: 0 0 70px rgba(0, 0, 0, 0.8), 0 0 1px var(--border-gold);
+  background: rgba(14, 20, 19, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  min-height: 100vh;
+  border-left: 1px solid rgba(212, 175, 55, 0.15);
+  border-right: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+@media (min-width: 1024px) {
+  .main-wrapper {
+    max-width: 560px;
+  }
+}
+
+/* ==========================================================================
+   COVER MODAL OVERLAY (Buka Undangan)
+   ========================================================================== */
+#cover-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  background: radial-gradient(circle at center, #1b2825 0%, #0b1110 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 1.2s cubic-bezier(0.77, 0, 0.175, 1), transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+  overflow: hidden;
+}
+
+#cover-overlay.opened {
+  opacity: 0;
+  transform: scale(1.08) translateY(-30px);
+  pointer-events: none;
+}
+
+.cover-bg-glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+  animation: pulseGlow 6s ease-in-out infinite alternate;
+}
+
+@keyframes pulseGlow {
+  0% { transform: scale(0.9); opacity: 0.5; }
+  100% { transform: scale(1.2); opacity: 0.9; }
+}
+
+.cover-card {
+  position: relative;
+  z-index: 10;
+  width: 90%;
+  max-width: 440px;
+  background: rgba(22, 32, 30, 0.85);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  padding: 40px 28px;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(212, 175, 55, 0.2);
+  backdrop-filter: blur(16px);
+  animation: fadeInUp 1s ease-out;
+}
+
+.cover-tagline {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 0.78rem;
+  color: var(--text-accent);
+  margin-bottom: 12px;
+}
+
+.cover-couple-name {
+  font-family: var(--font-script);
+  font-size: 3.5rem;
+  color: #fff;
+  line-height: 1.1;
+  text-shadow: 0 4px 20px rgba(212, 175, 55, 0.5);
+  margin: 10px 0;
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cover-avatar-ring {
+  width: 140px;
+  height: 140px;
+  margin: 20px auto;
+  border-radius: 50%;
+  padding: 5px;
+  background: var(--gold-gradient);
+  position: relative;
+  box-shadow: 0 0 25px var(--gold-glow);
+  animation: ringFloat 4s ease-in-out infinite alternate;
+}
+
+@keyframes ringFloat {
+  0% { transform: translateY(0px) rotate(0deg); }
+  100% { transform: translateY(-8px) rotate(3deg); }
+}
+
+.cover-avatar-ring img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.cover-guest-box {
+  margin: 24px 0 28px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px dashed var(--border-gold);
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+}
+
+.cover-guest-title {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+.cover-guest-name {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #FFF;
+  margin-top: 4px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.btn-open-invitation {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--gold-gradient);
+  color: #121817;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 14px 32px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-open-invitation:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(212, 175, 55, 0.6);
+}
+
+.btn-open-invitation::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(60deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transform: rotate(30deg);
+  animation: shineSweep 3s infinite;
+}
+
+@keyframes shineSweep {
+  0% { transform: translateX(-100%) rotate(30deg); }
+  20%, 100% { transform: translateX(100%) rotate(30deg); }
+}
+
+/* ==========================================================================
+   FLOATING AUDIO PLAYER & FLOATING NAV
+   ========================================================================== */
+.floating-music-btn {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 1000;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(22, 32, 30, 0.85);
+  border: 1px solid var(--border-gold);
+  color: var(--primary-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6), 0 0 12px var(--gold-glow);
+  backdrop-filter: blur(8px);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.floating-music-btn.playing {
+  animation: spinVinyl 6s linear infinite;
+  border-color: #ECC880;
+}
+
+@keyframes spinVinyl {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   HERO SECTION WITH 3D CANVAS & ORNAMENTS
+   ========================================================================== */
+.hero-section {
+  position: relative;
+  min-height: 90vh;
+  padding: 60px 24px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-ornament-top {
+  width: 140px;
+  height: auto;
+  opacity: 0.8;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 2px 8px var(--gold-glow));
+}
+
+.hero-subhead {
+  font-family: var(--font-sans);
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  color: var(--text-accent);
+  margin-bottom: 8px;
+}
+
+.hero-title {
+  font-family: var(--font-script);
+  font-size: 4.2rem;
+  line-height: 1.1;
+  margin: 10px 0;
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 15px rgba(212, 175, 55, 0.3));
+}
+
+.hero-date-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid var(--border-gold);
+  border-radius: 50px;
+  padding: 8px 24px;
+  font-size: 0.95rem;
+  color: #fff;
+  margin-top: 15px;
+  font-family: var(--font-serif);
+  letter-spacing: 1px;
+}
+
+/* 3D Wedding Ring Viewport in Hero */
+.rings-3d-wrapper {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  margin: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#hero-rings-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ring-hint {
+  position: absolute;
+  bottom: 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  opacity: 0.7;
+  letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   COUNTDOWN TIMER SECTION
+   ========================================================================== */
+.countdown-section {
+  padding: 30px 20px;
+  text-align: center;
+  position: relative;
+}
+
+.countdown-box {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 24px auto 16px;
+  max-width: 440px;
+}
+
+.countdown-item {
+  flex: 1;
+  background: rgba(24, 34, 32, 0.7);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
+  padding: 14px 6px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease;
+}
+
+.countdown-item:hover {
+  transform: translateY(-4px);
+  border-color: #ECC880;
+}
+
+.countdown-number {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary-gold);
+  line-height: 1;
+}
+
+.countdown-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  margin-top: 6px;
+}
+
+/* Add to Calendar button */
+.btn-calendar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--text-accent);
+  border: 1px solid var(--border-gold);
+  padding: 10px 22px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  margin-top: 16px;
+  transition: all 0.3s ease;
+}
+
+.btn-calendar:hover {
+  background: rgba(212, 175, 55, 0.15);
+  color: #fff;
+}
+
+/* ==========================================================================
+   QUOTE / AYAT SECTION
+   ========================================================================== */
+.quote-section {
+  padding: 40px 24px;
+  text-align: center;
+  position: relative;
+}
+
+.quote-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  position: relative;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+}
+
+.quote-card::before {
+  content: '“';
+  font-family: var(--font-serif);
+  font-size: 5rem;
+  position: absolute;
+  top: -15px;
+  left: 20px;
+  color: var(--border-gold);
+  line-height: 1;
+  opacity: 0.4;
+}
+
+.quote-text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: #E2DBD0;
+  line-height: 1.8;
+  margin-bottom: 14px;
+}
+
+.quote-source {
+  font-size: 0.85rem;
+  color: var(--text-accent);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   THE COUPLE SECTION (Mempelai)
+   ========================================================================== */
+.couple-section {
+  padding: 50px 24px;
+  position: relative;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-badge {
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  color: var(--text-accent);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  color: #FFF;
+}
+
+.couple-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* 3D Tilt Card for Groom & Bride */
+.profile-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  padding: 30px 24px;
+  text-align: center;
+  position: relative;
+  box-shadow: var(--shadow-lux);
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.profile-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 25px var(--gold-glow);
+}
+
+.profile-img-wrap {
+  position: relative;
+  width: 180px;
+  height: 220px;
+  margin: 0 auto 20px;
+  border-radius: 90px 90px 20px 20px;
+  padding: 5px;
+  background: var(--gold-gradient);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+}
+
+.profile-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 86px 86px 16px 16px;
+  display: block;
+}
+
+.profile-name {
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #FFF;
+  margin-bottom: 6px;
+}
+
+.profile-title {
+  color: var(--text-accent);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.profile-parents {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.profile-parents strong {
+  color: #E6EAE8;
+}
+
+.profile-ig {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 15px;
+  color: var(--primary-gold);
+  text-decoration: none;
+  font-size: 0.85rem;
+  padding: 6px 16px;
+  border-radius: 30px;
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  transition: all 0.3s ease;
+}
+
+.profile-ig:hover {
+  background: rgba(212, 175, 55, 0.2);
+  color: #FFF;
+}
+
+.couple-ampersand {
+  text-align: center;
+  font-family: var(--font-script);
+  font-size: 3.8rem;
+  color: var(--primary-gold);
+  line-height: 0.8;
+  margin: -10px 0;
+  filter: drop-shadow(0 2px 10px var(--gold-glow));
+}
+
+/* ==========================================================================
+   LOVE STORY TIMELINE
+   ========================================================================== */
+.story-section {
+  padding: 40px 24px;
+  position: relative;
+}
+
+.timeline {
+  position: relative;
+  padding: 20px 0;
+  margin-top: 20px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 20px;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, var(--primary-gold), transparent);
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 55px;
+  margin-bottom: 30px;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 12px;
+  top: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary-gold);
+  box-shadow: 0 0 12px var(--gold-glow);
+  border: 3px solid var(--bg-deep);
+}
+
+.timeline-year {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-accent);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.timeline-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: #FFF;
+  margin: 3px 0 6px;
+}
+
+.timeline-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   EVENT SCHEDULE & DETAILS (Akad & Resepsi)
+   ========================================================================== */
+.event-section {
+  padding: 50px 24px;
+  position: relative;
+}
+
+.event-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  margin-bottom: 28px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-lux);
+}
+
+.event-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--gold-gradient);
+}
+
+.event-icon-wrap {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid var(--border-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  color: var(--primary-gold);
+}
+
+.event-title {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  color: #FFF;
+  margin-bottom: 8px;
+}
+
+.event-date {
+  font-size: 1.05rem;
+  color: var(--text-accent);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.event-time {
+  font-size: 0.95rem;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 4px 16px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+
+.event-venue-name {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #FFF;
+  margin-bottom: 6px;
+}
+
+.event-address {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   MAPS SECTION
+   ========================================================================== */
+.maps-section {
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.map-container {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 2px solid var(--border-gold);
+  box-shadow: var(--shadow-lux);
+  margin: 20px 0 24px;
+  height: 280px;
+  position: relative;
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  filter: contrast(1.05) saturate(1.1);
+}
+
+.map-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-map {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-map-primary {
+  background: var(--gold-gradient);
+  color: #121817;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+}
+
+.btn-map-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.6);
+}
+
+.btn-map-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFF;
+  border: 1px solid var(--border-light);
+}
+
+.btn-map-secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* ==========================================================================
+   PHOTO GALLERY
+   ========================================================================== */
+.gallery-section {
+  padding: 50px 24px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  height: 180px;
+  border: 1px solid var(--border-gold);
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  transition: transform 0.3s ease;
+}
+
+.gallery-item.span-2 {
+  grid-column: span 2;
+  height: 240px;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.08);
+}
+
+.gallery-overlay-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  font-size: 0.7rem;
+  color: var(--text-accent);
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+/* Lightbox Modal */
+#gallery-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 10000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+#gallery-modal.show {
+  display: flex;
+}
+
+#gallery-modal img {
+  max-width: 90vw;
+  max-height: 85vh;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--primary-gold);
+  box-shadow: 0 0 40px rgba(0,0,0,0.8);
+}
+
+.gallery-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  font-size: 2rem;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   DIGITAL ENVELOPE / WEDDING GIFT (Amplop Digital)
+   ========================================================================== */
+.gift-section {
+  padding: 50px 24px;
+  text-align: center;
+}
+
+.gift-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  padding: 28px 20px;
+  margin-top: 20px;
+  box-shadow: var(--shadow-lux);
+}
+
+.bank-card {
+  background: linear-gradient(135deg, #1d2b27 0%, #111a17 100%);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  margin-bottom: 20px;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+}
+
+.bank-card::after {
+  content: 'CHIP';
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 0.65rem;
+  color: var(--primary-gold);
+  border: 1px solid var(--primary-gold);
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 1px;
+}
+
+.bank-logo {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary-gold);
+  margin-bottom: 12px;
+}
+
+.bank-number {
+  font-family: 'Courier New', monospace;
+  font-size: 1.35rem;
+  letter-spacing: 2px;
+  color: #FFF;
+  margin-bottom: 6px;
+}
+
+.bank-holder {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.btn-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px solid var(--border-gold);
+  color: var(--text-accent);
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-copy:hover {
+  background: var(--primary-gold);
+  color: #121817;
+}
+
+/* Toast Notification */
+#toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--primary-gold);
+  color: #121817;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  z-index: 10001;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  pointer-events: none;
+}
+
+#toast.show {
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+   RSVP & GUESTBOOK (Buku Tamu & Ucapan Doa)
+   ========================================================================== */
+.rsvp-section {
+  padding: 50px 24px;
+}
+
+.rsvp-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  padding: 30px 22px;
+  box-shadow: var(--shadow-lux);
+}
+
+.form-group {
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-accent);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.form-control {
+  width: 100%;
+  background: rgba(12, 18, 17, 0.8);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  color: #FFF;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  transition: border-color 0.3s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary-gold);
+  box-shadow: 0 0 10px var(--gold-glow);
+}
+
+select.form-control option {
+  background: #15201E;
+  color: #FFF;
+}
+
+textarea.form-control {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.btn-submit-rsvp {
+  width: 100%;
+  background: var(--gold-gradient);
+  color: #121817;
+  border: none;
+  border-radius: 50px;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.btn-submit-rsvp:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(212, 175, 55, 0.6);
+}
+
+/* Wishes List */
+.wishes-list {
+  margin-top: 30px;
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.wishes-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.wishes-list::-webkit-scrollbar-thumb {
+  background: var(--border-gold);
+  border-radius: 10px;
+}
+
+.wish-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  text-align: left;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.wish-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.wish-author {
+  font-weight: 700;
+  color: #FFF;
+  font-size: 0.95rem;
+}
+
+.wish-status {
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.status-hadir {
+  background: rgba(46, 204, 113, 0.2);
+  color: #2ECC71;
+  border: 1px solid rgba(46, 204, 113, 0.4);
+}
+
+.status-tidak {
+  background: rgba(231, 76, 60, 0.2);
+  color: #E74C3C;
+  border: 1px solid rgba(231, 76, 60, 0.4);
+}
+
+.status-ragu {
+  background: rgba(241, 196, 15, 0.2);
+  color: #F1C40F;
+  border: 1px solid rgba(241, 196, 15, 0.4);
+}
+
+.wish-text {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.wish-time {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 6px;
+  display: block;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.footer-section {
+  padding: 60px 24px 50px;
+  text-align: center;
+  border-top: 1px solid var(--border-light);
+  position: relative;
+}
+
+.footer-couple {
+  font-family: var(--font-script);
+  font-size: 3.5rem;
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 10px 0;
+}
+
+.footer-thanks {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  max-width: 380px;
+  margin: 0 auto 20px;
+}
+
+.footer-copy {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   ANIMATIONS & KEYFRAMES
+   ========================================================================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+[data-aos="fade-up"] {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+[data-aos="fade-up"].aos-animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+</style>
 
   <!-- Three.js CDN for 3D Graphics -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -480,8 +1730,760 @@
   <div id="toast">Notifikasi</div>
 
   <!-- Application Logic & Three.js 3D Scene -->
-  <script src="assets/js/three-scene.js"></script>
-  <script src="assets/js/app.js"></script>
+  
+<script>
+// THREE.JS SCENE SCRIPT
+/**
+ * THREE.JS 3D SCENE:
+ * 1. Interactive Interlocking 3D Golden Wedding Rings with Diamond
+ * 2. 3D Floating & Fluttering Rose Petals background across viewport
+ */
+
+(function () {
+  'use strict';
+
+  // --- 1. HERO 3D RINGS SCENE ---
+  const ringCanvas = document.getElementById('hero-rings-canvas');
+  if (ringCanvas && typeof THREE !== 'undefined') {
+    initRingsScene(ringCanvas);
+  }
+
+  // --- 2. GLOBAL 3D FLOATING PETALS SCENE ---
+  const petalsCanvasContainer = document.getElementById('three-canvas-container');
+  if (petalsCanvasContainer && typeof THREE !== 'undefined') {
+    initPetalsScene(petalsCanvasContainer);
+  }
+
+  function initRingsScene(canvas) {
+    const rect = canvas.getBoundingClientRect();
+    const width = rect.width || 360;
+    const height = rect.height || 240;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+    camera.position.set(0, 0, 7.5);
+
+    const renderer = new THREE.WebGLRenderer({
+      canvas: canvas,
+      alpha: true,
+      antialias: true,
+      powerPreference: 'high-performance'
+    });
+    renderer.setSize(width, height);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.3;
+
+    // Lighting
+    const ambientLight = new THREE.AmbientLight(0xfff6ea, 1.2);
+    scene.add(ambientLight);
+
+    const dirLight1 = new THREE.DirectionalLight(0xfff2cc, 2.5);
+    dirLight1.position.set(5, 8, 6);
+    scene.add(dirLight1);
+
+    const dirLight2 = new THREE.DirectionalLight(0xd4af37, 2.0);
+    dirLight2.position.set(-5, -4, 4);
+    scene.add(dirLight2);
+
+    const pointLight = new THREE.PointLight(0xffffff, 3.0, 15);
+    pointLight.position.set(0, 2, 4);
+    scene.add(pointLight);
+
+    // Group for both rings
+    const ringsGroup = new THREE.Group();
+    scene.add(ringsGroup);
+
+    // Gold Material
+    const goldMaterial = new THREE.MeshStandardMaterial({
+      color: 0xdeb841,
+      metalness: 0.92,
+      roughness: 0.18,
+      envMapIntensity: 1.5
+    });
+
+    const innerBandMaterial = new THREE.MeshStandardMaterial({
+      color: 0xf3e5ab,
+      metalness: 0.85,
+      roughness: 0.25
+    });
+
+    // Ring 1 (Jon - Groom's Band, slightly wider, classic beveled comfort fit)
+    const ringGeo1 = new THREE.TorusGeometry(1.4, 0.22, 32, 100);
+    const ring1 = new THREE.Mesh(ringGeo1, goldMaterial);
+    ring1.position.set(-0.65, 0, 0);
+    ring1.rotation.set(0.6, 0.4, 0.2);
+    ringsGroup.add(ring1);
+
+    // Ring 2 (Mega - Bride's Ring, interlocking with sparkling solitaire diamond)
+    const ringGeo2 = new THREE.TorusGeometry(1.3, 0.18, 32, 100);
+    const ring2 = new THREE.Mesh(ringGeo2, goldMaterial);
+    ring2.position.set(0.65, 0, 0);
+    ring2.rotation.set(-0.5, -0.6, 0.3);
+    ringsGroup.add(ring2);
+
+    // Diamond Crown Mount on Ring 2
+    const diamondGroup = new THREE.Group();
+    
+    // Prongs
+    const prongGeo = new THREE.CylinderGeometry(0.04, 0.04, 0.3, 8);
+    for (let i = 0; i < 4; i++) {
+      const prong = new THREE.Mesh(prongGeo, goldMaterial);
+      const angle = (i * Math.PI) / 2;
+      prong.position.set(Math.cos(angle) * 0.15, 1.45, Math.sin(angle) * 0.15);
+      prong.rotation.x = 0.1;
+      diamondGroup.add(prong);
+    }
+
+    // Diamond Gem
+    const diamondGeo = new THREE.OctahedronGeometry(0.28, 2);
+    const diamondMat = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff,
+      transmission: 0.9,
+      opacity: 1,
+      transparent: true,
+      roughness: 0.05,
+      ior: 2.4, // Diamond IOR
+      metalness: 0.1,
+      reflectivity: 0.95,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.1
+    });
+    const diamond = new THREE.Mesh(diamondGeo, diamondMat);
+    diamond.position.set(0, 1.52, 0);
+    diamondGroup.add(diamond);
+
+    ring2.add(diamondGroup);
+
+    // Sparkles around rings
+    const sparkleGeo = new THREE.BufferGeometry();
+    const sparkleCount = 45;
+    const sparklePos = new Float32Array(sparkleCount * 3);
+    for (let i = 0; i < sparkleCount * 3; i += 3) {
+      sparklePos[i] = (Math.random() - 0.5) * 5;
+      sparklePos[i + 1] = (Math.random() - 0.5) * 4;
+      sparklePos[i + 2] = (Math.random() - 0.5) * 3;
+    }
+    sparkleGeo.setAttribute('position', new THREE.BufferAttribute(sparklePos, 3));
+    const sparkleMat = new THREE.PointsMaterial({
+      color: 0xffe6a2,
+      size: 0.08,
+      transparent: true,
+      opacity: 0.8,
+      blending: THREE.AdditiveBlending
+    });
+    const sparkles = new THREE.Points(sparkleGeo, sparkleMat);
+    ringsGroup.add(sparkles);
+
+    // Mouse / Touch Interaction
+    let targetRotX = 0;
+    let targetRotY = 0;
+    let mouseX = 0;
+    let mouseY = 0;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+      mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+      targetRotY = mouseX * 0.5;
+      targetRotX = mouseY * 0.4;
+    });
+
+    let touchStartX = 0;
+    canvas.addEventListener('touchstart', (e) => {
+      if (e.touches.length > 0) touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+
+    canvas.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 0) {
+        const delta = (e.touches[0].clientX - touchStartX) * 0.01;
+        ringsGroup.rotation.y += delta;
+        touchStartX = e.touches[0].clientX;
+      }
+    }, { passive: true });
+
+    // Handle Resize
+    function onResize() {
+      const newRect = canvas.getBoundingClientRect();
+      const w = newRect.width || canvas.clientWidth || 360;
+      const h = newRect.height || canvas.clientHeight || 240;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+    window.addEventListener('resize', onResize);
+
+    // Animation Loop
+    let clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const elapsedTime = clock.getElapsedTime();
+
+      // Gentle floating oscillation
+      ringsGroup.position.y = Math.sin(elapsedTime * 1.5) * 0.12;
+
+      // Slow rotation
+      ringsGroup.rotation.y += (targetRotY - ringsGroup.rotation.y) * 0.04 + 0.005;
+      ringsGroup.rotation.x += (targetRotX - ringsGroup.rotation.x) * 0.04;
+      ringsGroup.rotation.z = Math.sin(elapsedTime * 0.8) * 0.06;
+
+      // Solitaire Diamond shimmer
+      diamond.rotation.y = elapsedTime * 0.8;
+      diamond.rotation.x = Math.sin(elapsedTime) * 0.2;
+
+      renderer.render(scene, camera);
+    }
+    animate();
+  }
+
+  function initPetalsScene(container) {
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.z = 20;
+
+    const renderer = new THREE.WebGLRenderer({
+      alpha: true,
+      antialias: true
+    });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    container.appendChild(renderer.domElement);
+
+    // Light for petals
+    const ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
+    scene.add(ambientLight);
+
+    const dirLight = new THREE.DirectionalLight(0xffe4d9, 1.5);
+    dirLight.position.set(2, 5, 5);
+    scene.add(dirLight);
+
+    // Curved Petal Geometry using Parametric curved plane
+    const petalGeo = new THREE.PlaneGeometry(0.65, 0.9, 4, 4);
+    // Curve vertices to mimic organic rose/sakura petal
+    const pos = petalGeo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i);
+      const y = pos.getY(i);
+      const z = -Math.sin((y + 0.45) * Math.PI) * 0.18 - Math.abs(x) * 0.08;
+      pos.setZ(i, z);
+    }
+    petalGeo.computeVertexNormals();
+
+    // Rose & Gold Materials
+    const rosePetalMat = new THREE.MeshStandardMaterial({
+      color: 0xdf828c, // Soft romantic rose blush
+      roughness: 0.6,
+      metalness: 0.1,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.82
+    });
+
+    const goldPetalMat = new THREE.MeshStandardMaterial({
+      color: 0xe6ca75, // Golden sparkle petal
+      roughness: 0.4,
+      metalness: 0.5,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.75
+    });
+
+    // Create 45 Petal Meshes
+    const petalCount = 40;
+    const petals = [];
+
+    for (let i = 0; i < petalCount; i++) {
+      const mat = (i % 5 === 0) ? goldPetalMat : rosePetalMat;
+      const mesh = new THREE.Mesh(petalGeo, mat);
+      
+      mesh.position.x = (Math.random() - 0.5) * 30;
+      mesh.position.y = (Math.random() - 0.5) * 35;
+      mesh.position.z = (Math.random() - 0.5) * 15;
+
+      mesh.rotation.x = Math.random() * Math.PI * 2;
+      mesh.rotation.y = Math.random() * Math.PI * 2;
+      mesh.rotation.z = Math.random() * Math.PI * 2;
+
+      const scale = 0.6 + Math.random() * 0.7;
+      mesh.scale.set(scale, scale, scale);
+
+      // Random drift velocities
+      mesh.userData = {
+        speedY: 0.02 + Math.random() * 0.035,
+        speedX: (Math.random() - 0.5) * 0.015,
+        rotSpeedX: (Math.random() - 0.5) * 0.03,
+        rotSpeedY: (Math.random() - 0.5) * 0.025,
+        rotSpeedZ: (Math.random() - 0.5) * 0.02,
+        swayPhase: Math.random() * Math.PI * 2,
+        swaySpeed: 1 + Math.random() * 2
+      };
+
+      scene.add(mesh);
+      petals.push(mesh);
+    }
+
+    // Scroll reaction
+    let lastScrollY = window.scrollY;
+    let scrollVelocity = 0;
+    window.addEventListener('scroll', () => {
+      const currentScrollY = window.scrollY;
+      scrollVelocity = (currentScrollY - lastScrollY) * 0.02;
+      lastScrollY = currentScrollY;
+    }, { passive: true });
+
+    // Window Resize
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Petal Animation Loop
+    let clock = new THREE.Clock();
+    function animatePetals() {
+      requestAnimationFrame(animatePetals);
+      const delta = clock.getDelta();
+      const time = clock.getElapsedTime();
+
+      // Dampen scroll velocity
+      scrollVelocity *= 0.95;
+
+      for (let i = 0; i < petals.length; i++) {
+        const p = petals[i];
+        const u = p.userData;
+
+        // Fall down with wind sway
+        p.position.y -= (u.speedY + Math.abs(scrollVelocity) * 0.05);
+        p.position.x += Math.sin(time * u.swaySpeed + u.swayPhase) * 0.02 + u.speedX;
+
+        // Tumble rotation
+        p.rotation.x += u.rotSpeedX;
+        p.rotation.y += u.rotSpeedY;
+        p.rotation.z += u.rotSpeedZ;
+
+        // Reset if fell below bottom
+        if (p.position.y < -18) {
+          p.position.y = 18;
+          p.position.x = (Math.random() - 0.5) * 30;
+          p.position.z = (Math.random() - 0.5) * 15;
+        }
+      }
+
+      renderer.render(scene, camera);
+    }
+    animatePetals();
+  }
+})();
+
+</script>
+<script>
+// APPLICATION LOGIC SCRIPT
+/**
+ * APPLICATION LOGIC:
+ * - Dynamic Guest Name from URL (?to=Nama+Tamu)
+ * - Cover Unlock & Romantic Audio Player (Audio element + Web Audio Synth Fallback)
+ * - Real-time Countdown Timer
+ * - RSVP Form & Guestbook with LocalStorage
+ * - Digital Envelope (Copy Rekening + Toast)
+ * - Gallery Lightbox
+ * - Add to Calendar
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  'use strict';
+
+  // 1. DYNAMIC GUEST NAME (?to=Budi+Santoso)
+  const urlParams = new URLSearchParams(window.location.search);
+  const guestNameParam = urlParams.get('to') || urlParams.get('guest') || urlParams.get('u');
+  const guestDisplayEl = document.getElementById('guest-name-display');
+  const rsvpNameInput = document.getElementById('rsvp-name');
+
+  if (guestNameParam) {
+    const formattedName = decodeURIComponent(guestNameParam.replace(/\+/g, ' '));
+    if (guestDisplayEl) guestDisplayEl.textContent = formattedName;
+    if (rsvpNameInput) rsvpNameInput.value = formattedName;
+  }
+
+  // 2. ROMANTIC AUDIO SYNTHESIS & AUDIO ELEMENT
+  const audioEl = document.getElementById('bg-music');
+  const musicToggleBtn = document.getElementById('music-toggle-btn');
+  let isMusicPlaying = false;
+  let audioContext = null;
+  let synthInterval = null;
+
+  function initWebAudioSynth() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      audioContext = new AudioCtx();
+
+      // Canon in D / Romantic Wedding Piano Chords arpeggio
+      const notes = [
+        261.63, 329.63, 392.00, 523.25, // C maj
+        196.00, 246.94, 293.66, 392.00, // G maj
+        220.00, 261.63, 329.63, 440.00, // A min
+        164.81, 220.00, 261.63, 329.63, // E min
+        174.61, 220.00, 261.63, 349.23, // F maj
+        130.81, 164.81, 196.00, 261.63, // C maj
+        174.61, 220.00, 261.63, 349.23, // F maj
+        196.00, 246.94, 293.66, 392.00  // G maj
+      ];
+      let noteIndex = 0;
+
+      synthInterval = setInterval(() => {
+        if (!isMusicPlaying || !audioContext) return;
+        if (audioContext.state === 'suspended') {
+          audioContext.resume();
+        }
+
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        // Soft sine wave for warm electric piano timbre
+        osc.type = 'sine';
+        const freq = notes[noteIndex % notes.length];
+        noteIndex++;
+        osc.frequency.setValueAtTime(freq, audioContext.currentTime);
+
+        // Envelope
+        gain.gain.setValueAtTime(0.001, audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.06, audioContext.currentTime + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 1.2);
+
+        osc.connect(gain);
+        gain.connect(audioContext.destination);
+
+        osc.start();
+        osc.stop(audioContext.currentTime + 1.2);
+      }, 450);
+    } catch (e) {
+      console.warn('Web Audio Synth notice:', e);
+    }
+  }
+
+  function playMusic() {
+    isMusicPlaying = true;
+    if (musicToggleBtn) {
+      musicToggleBtn.classList.add('playing');
+      musicToggleBtn.innerHTML = '🎵';
+      musicToggleBtn.setAttribute('title', 'Jeda Musik');
+    }
+
+    if (audioEl) {
+      const playPromise = audioEl.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          // Fallback to Web Audio romantic synth
+          if (!synthInterval) initWebAudioSynth();
+        });
+      }
+    } else {
+      if (!synthInterval) initWebAudioSynth();
+    }
+  }
+
+  function pauseMusic() {
+    isMusicPlaying = false;
+    if (musicToggleBtn) {
+      musicToggleBtn.classList.remove('playing');
+      musicToggleBtn.innerHTML = '🔇';
+      musicToggleBtn.setAttribute('title', 'Putar Musik');
+    }
+    if (audioEl) audioEl.pause();
+    if (audioContext && audioContext.state === 'running') {
+      audioContext.suspend();
+    }
+  }
+
+  if (musicToggleBtn) {
+    musicToggleBtn.addEventListener('click', () => {
+      if (isMusicPlaying) {
+        pauseMusic();
+      } else {
+        playMusic();
+      }
+    });
+  }
+
+  // 3. COVER UNLOCK (Buka Undangan)
+  const coverOverlay = document.getElementById('cover-overlay');
+  const btnOpenInvitation = document.getElementById('btn-open-invitation');
+
+  if (btnOpenInvitation && coverOverlay) {
+    btnOpenInvitation.addEventListener('click', () => {
+      coverOverlay.classList.add('opened');
+      document.body.style.overflow = 'auto';
+      playMusic();
+
+      // Trigger scroll down to hero smoothly
+      setTimeout(() => {
+        coverOverlay.style.display = 'none';
+        initScrollAnimations();
+      }, 1000);
+    });
+  }
+
+  // 4. LIVE WEDDING COUNTDOWN TIMER
+  // Wedding Date: 12 Desember 2026, 08:00:00 WIB (UTC+7)
+  const weddingTargetDate = new Date('2026-12-12T08:00:00+07:00').getTime();
+
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = weddingTargetDate - now;
+
+    const daysEl = document.getElementById('cd-days');
+    const hoursEl = document.getElementById('cd-hours');
+    const minutesEl = document.getElementById('cd-minutes');
+    const secondsEl = document.getElementById('cd-seconds');
+
+    if (distance < 0) {
+      if (daysEl) daysEl.textContent = '00';
+      if (hoursEl) hoursEl.textContent = '00';
+      if (minutesEl) minutesEl.textContent = '00';
+      if (secondsEl) secondsEl.textContent = '00';
+      return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
+    if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+    if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+    if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // 5. TOAST NOTIFICATION
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.classList.remove('show');
+    }, 2800);
+  }
+
+  // 6. COPY ACCOUNT NUMBER (Amplop Digital)
+  const copyButtons = document.querySelectorAll('.btn-copy');
+  copyButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const textToCopy = btn.getAttribute('data-copy');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          showToast(`✓ Nomor rekening (${textToCopy}) berhasil disalin!`);
+        }).catch(() => {
+          fallbackCopy(textToCopy);
+        });
+      } else {
+        fallbackCopy(textToCopy);
+      }
+    });
+  });
+
+  function fallbackCopy(text) {
+    const tempInput = document.createElement('input');
+    tempInput.value = text;
+    document.body.appendChild(tempInput);
+    tempInput.select();
+    document.execCommand('copy');
+    document.body.removeChild(tempInput);
+    showToast(`✓ Nomor rekening (${text}) berhasil disalin!`);
+  }
+
+  // 7. RSVP FORM & GUESTBOOK (Buku Tamu & Ucapan)
+  const rsvpForm = document.getElementById('rsvp-form');
+  const wishesContainer = document.getElementById('wishes-container');
+
+  const defaultWishes = [
+    {
+      name: 'Rian & Sarah',
+      status: 'Hadir',
+      message: 'Selamat berbahagia Jon & Mega! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah. Lancar sampai hari H yaa!',
+      time: '1 jam yang lalu'
+    },
+    {
+      name: 'Keluarga Bpk. Dimas',
+      status: 'Hadir',
+      message: 'Happy wedding Jon & Mega! Semoga cinta kalian berdua senantiasa mekar abadi dalam berkah dan kebahagiaan.',
+      time: '3 jam yang lalu'
+    },
+    {
+      name: 'Anisa Rahmawati',
+      status: 'Hadir',
+      message: 'Masya Allah cantiknya Mega dan gantengnya Jon! Doa terbaik untuk kalian berdua, langgeng sampai kakek nenek ❤️',
+      time: 'Kemarin'
+    }
+  ];
+
+  function getStoredWishes() {
+    try {
+      const stored = localStorage.getItem('wedding_jon_mega_wishes');
+      if (stored) {
+        return JSON.parse(stored);
+      }
+    } catch (e) {
+      console.warn('LocalStorage access note:', e);
+    }
+    return defaultWishes;
+  }
+
+  function saveWishes(wishes) {
+    try {
+      localStorage.setItem('wedding_jon_mega_wishes', JSON.stringify(wishes));
+    } catch (e) {
+      console.warn('LocalStorage save note:', e);
+    }
+  }
+
+  function renderWishes() {
+    if (!wishesContainer) return;
+    const wishes = getStoredWishes();
+    wishesContainer.innerHTML = '';
+
+    wishes.forEach((item) => {
+      const itemEl = document.createElement('div');
+      itemEl.className = 'wish-item';
+
+      let statusClass = 'status-hadir';
+      if (item.status === 'Tidak Hadir') statusClass = 'status-tidak';
+      if (item.status === 'Ragu-ragu') statusClass = 'status-ragu';
+
+      itemEl.innerHTML = `
+        <div class="wish-header">
+          <span class="wish-author">${escapeHtml(item.name)}</span>
+          <span class="wish-status ${statusClass}">${escapeHtml(item.status)}</span>
+        </div>
+        <p class="wish-text">${escapeHtml(item.message)}</p>
+        <span class="wish-time">${item.time || 'Baru saja'}</span>
+      `;
+      wishesContainer.appendChild(itemEl);
+    });
+  }
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>"']/g, function (m) {
+      return {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[m];
+    });
+  }
+
+  renderWishes();
+
+  if (rsvpForm) {
+    rsvpForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('rsvp-name').value.trim();
+      const attendance = document.getElementById('rsvp-attendance').value;
+      const guests = document.getElementById('rsvp-guests').value;
+      const message = document.getElementById('rsvp-message').value.trim();
+
+      if (!name || !message) {
+        showToast('Mohon lengkapi nama dan ucapan Anda.');
+        return;
+      }
+
+      const newWish = {
+        name: name,
+        status: attendance,
+        message: message,
+        time: 'Baru saja'
+      };
+
+      const wishes = getStoredWishes();
+      wishes.unshift(newWish);
+      saveWishes(wishes);
+      renderWishes();
+
+      document.getElementById('rsvp-message').value = '';
+      showToast('✓ Terima kasih atas doa & konfirmasi kehadiran Anda!');
+    });
+  }
+
+  // 8. PHOTO GALLERY LIGHTBOX
+  const galleryItems = document.querySelectorAll('.gallery-item');
+  const galleryModal = document.getElementById('gallery-modal');
+  const modalImg = document.getElementById('gallery-modal-img');
+  const modalClose = document.getElementById('gallery-modal-close');
+
+  if (galleryItems && galleryModal && modalImg) {
+    galleryItems.forEach((item) => {
+      item.addEventListener('click', () => {
+        const img = item.querySelector('img');
+        if (img) {
+          modalImg.src = img.src;
+          galleryModal.classList.add('show');
+        }
+      });
+    });
+
+    if (modalClose) {
+      modalClose.addEventListener('click', () => {
+        galleryModal.classList.remove('show');
+      });
+    }
+
+    galleryModal.addEventListener('click', (e) => {
+      if (e.target === galleryModal) {
+        galleryModal.classList.remove('show');
+      }
+    });
+  }
+
+  // 9. ADD TO CALENDAR BUTTON
+  const btnCalendar = document.getElementById('btn-add-calendar');
+  if (btnCalendar) {
+    btnCalendar.addEventListener('click', () => {
+      // Event: 12 Desember 2026, 08:00 - 14:00 WIB (UTC: 20261212T010000Z - 20261212T070000Z)
+      const title = encodeURIComponent('Pernikahan Jon & Mega');
+      const details = encodeURIComponent('Pernikahan Jonathan & Mega Aurelia. Mohon kehadiran dan doa restu.');
+      const location = encodeURIComponent('Grand Ballroom The Ritz-Carlton, Mega Kuningan, Jakarta');
+      const dates = '20261212T010000Z/20261212T070000Z';
+      const googleCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&details=${details}&location=${location}`;
+      window.open(googleCalUrl, '_blank');
+    });
+  }
+
+  // 10. SCROLL REVEAL ANIMATIONS (IntersectionObserver)
+  function initScrollAnimations() {
+    const animatedElements = document.querySelectorAll('[data-aos="fade-up"]');
+    if (!('IntersectionObserver' in window)) {
+      animatedElements.forEach(el => el.classList.add('aos-animate'));
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('aos-animate');
+        }
+      });
+    }, {
+      threshold: 0.15,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    animatedElements.forEach(el => observer.observe(el));
+  }
+
+  initScrollAnimations();
+});
+
+</script>
+
 
 </body>
 </html>

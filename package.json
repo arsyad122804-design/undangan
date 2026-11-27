@@ -5,6 +5,7 @@
   "description": "Undangan Pernikahan Digital 3D Jon & Mega",
   "scripts": {
     "dev": "node server.js",
-    "start": "node server.js"
+    "start": "node server.js",
+    "build": "node -e \"console.log('Build complete')\""
   }
 }
